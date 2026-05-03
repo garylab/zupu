@@ -26,6 +26,14 @@ app.get('/api/members', (req, res) => {
   res.json(readData().members);
 });
 
+app.put('/api/members', (req, res) => {
+  if (!Array.isArray(req.body.members)) {
+    return res.status(400).json({ error: 'members must be an array' });
+  }
+  writeData({ members: req.body.members });
+  res.json({ ok: true });
+});
+
 app.get('/api/members/:id', (req, res) => {
   const member = readData().members.find(m => m.id === req.params.id);
   if (!member) return res.status(404).json({ error: 'Not found' });

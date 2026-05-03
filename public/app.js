@@ -67,17 +67,50 @@ const formTitle = document.getElementById('form-title');
 const nodeMenu = document.getElementById('node-menu');
 
 // ---------- API ----------
-const apiList   = ()        => fetch('/api/members').then(r => r.json());
-const apiCreate = (b)       => fetch('/api/members',     { method:'POST',   headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json());
-const apiUpdate = (id, b)   => fetch(`/api/members/${id}`,{ method:'PUT',    headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json());
-const apiDelete = (id)      => fetch(`/api/members/${id}`,{ method:'DELETE' }).then(r => r.json());
+const apiList    = ()        => fetch('/api/members').then(r => r.json());
+const apiCreate  = (b)       => fetch('/api/members',     { method:'POST',   headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json());
+const apiUpdate  = (id, b)   => fetch(`/api/members/${id}`,{ method:'PUT',    headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json());
+const apiDelete  = (id)      => fetch(`/api/members/${id}`,{ method:'DELETE' }).then(r => r.json());
+const apiReplace = (members) => fetch('/api/members',     { method:'PUT',    headers:{'Content-Type':'application/json'}, body: JSON.stringify({ members }) }).then(r => r.json());
 
-async function loadMembers() {
+// ---------- Undo / Redo ----------
+const history = { undo: [], redo: [] };
+const HISTORY_LIMIT = 50;
+function snapshot() { return JSON.stringify(members); }
+function pushHistory() {
+  history.undo.push(snapshot());
+  if (history.undo.length > HISTORY_LIMIT) history.undo.shift();
+  history.redo.length = 0;
+  updateHistoryButtons();
+}
+function updateHistoryButtons() {
+  document.getElementById('undo-btn').disabled = history.undo.length === 0;
+  document.getElementById('redo-btn').disabled = history.redo.length === 0;
+}
+async function undo() {
+  if (!history.undo.length) return;
+  history.redo.push(snapshot());
+  const snap = JSON.parse(history.undo.pop());
+  await apiReplace(snap);
+  await loadMembers({ keepHistory: true });
+  updateHistoryButtons();
+}
+async function redo() {
+  if (!history.redo.length) return;
+  history.undo.push(snapshot());
+  const snap = JSON.parse(history.redo.pop());
+  await apiReplace(snap);
+  await loadMembers({ keepHistory: true });
+  updateHistoryButtons();
+}
+
+async function loadMembers(opts = {}) {
   members = await apiList();
   ensurePositions();
   renderTable();
   renderGraph();
   populateParentSelects();
+  if (!opts.keepHistory) updateHistoryButtons();
 }
 
 // ---------- Tabs ----------
@@ -145,31 +178,52 @@ tbody.addEventListener('click', async (e) => {
     showForm(members.find(m => m.id === editId));
   } else if (delId) {
     if (!confirm('确认删除?')) return;
+    pushHistory();
     await apiDelete(delId);
-    loadMembers();
+    loadMembers({ keepHistory: true });
   }
 });
 
 document.getElementById('add-btn').addEventListener('click', () => showForm(null));
 
 // ---------- Form Dialog ----------
+const tomSelectInstances = {};
+function setParentValue(name, value) {
+  if (tomSelectInstances[name]) tomSelectInstances[name].setValue(value ?? '', true);
+  else if (form.elements[name]) form.elements[name].value = value ?? '';
+}
 function populateParentSelects() {
   for (const sel of form.querySelectorAll('select[name="fatherId"], select[name="motherId"]')) {
+    const name = sel.name;
+    if (tomSelectInstances[name]) {
+      tomSelectInstances[name].destroy();
+      delete tomSelectInstances[name];
+    }
     const current = sel.value;
     sel.innerHTML = '<option value="">--</option>' +
       members.map(m => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join('');
     sel.value = current;
+    tomSelectInstances[name] = new TomSelect(sel, {
+      create: false,
+      allowEmptyOption: true,
+      maxOptions: null,
+      placeholder: '搜索或选择...'
+    });
   }
 }
 
 function showForm(member, prefill = {}) {
   populateParentSelects();
   form.reset();
+  // form.reset doesn't refresh TomSelect widgets; clear them explicitly.
+  for (const ts of Object.values(tomSelectInstances)) ts.setValue('', true);
   if (member) {
     formTitle.textContent = '编辑成员';
-    for (const k of ['id','name','gender','birthYear','deathYear','fatherId','motherId','notes']) {
+    for (const k of ['id','name','gender','birthYear','deathYear','notes']) {
       if (form.elements[k]) form.elements[k].value = member[k] ?? '';
     }
+    setParentValue('fatherId', member.fatherId);
+    setParentValue('motherId', member.motherId);
     const isDeceased = member.deathYear != null && member.deathYear !== '';
     form.elements.status.value = isDeceased ? 'deceased' : 'alive';
   } else {
@@ -177,7 +231,8 @@ function showForm(member, prefill = {}) {
     form.elements.id.value = '';
     for (const [k, v] of Object.entries(prefill)) {
       if (k.startsWith('_')) continue;
-      if (form.elements[k]) form.elements[k].value = v ?? '';
+      if (k === 'fatherId' || k === 'motherId') setParentValue(k, v);
+      else if (form.elements[k]) form.elements[k].value = v ?? '';
     }
     form.elements.status.value = 'alive';
   }
@@ -217,6 +272,7 @@ dialogBackdrop.addEventListener('click', (e) => {
 
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
+  pushHistory();
   const fd = new FormData(form);
   const body = {};
   for (const [k, v] of fd.entries()) {
@@ -368,9 +424,12 @@ function renderGraph() {
     cy.on('dragfree', 'node', async (evt) => {
       const n = evt.target;
       const p = n.position();
-      await apiUpdate(n.id(), { x: Math.round(p.x), y: Math.round(p.y) });
       const m = members.find(x => x.id === n.id());
-      if (m) { m.x = p.x; m.y = p.y; }
+      if (!m) return;
+      if (Math.round(m.x) === Math.round(p.x) && Math.round(m.y) === Math.round(p.y)) return;
+      pushHistory();
+      await apiUpdate(n.id(), { x: Math.round(p.x), y: Math.round(p.y) });
+      m.x = p.x; m.y = p.y;
     });
   } else {
     cy.json({ elements });
@@ -454,14 +513,28 @@ nodeMenu.addEventListener('click', async (e) => {
     showForm(null, prefill);
   } else if (action === 'delete') {
     if (!confirm(`确认删除 "${target.name}"?`)) return;
+    pushHistory();
     await apiDelete(targetId);
-    await loadMembers();
+    await loadMembers({ keepHistory: true });
   }
 });
 
 // ---------- Toolbar ----------
 document.getElementById('fit-btn')?.addEventListener('click', () => {
   if (cy) cy.fit(null, 40);
+});
+
+document.getElementById('undo-btn')?.addEventListener('click', undo);
+document.getElementById('redo-btn')?.addEventListener('click', redo);
+
+window.addEventListener('keydown', (e) => {
+  // Ignore when typing in an input/textarea
+  const t = e.target;
+  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if (!mod) return;
+  if (e.key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+  else if ((e.key === 'y') || (e.key === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
 });
 
 // ---------- Boot ----------

@@ -2,13 +2,13 @@
   "members": [
     {
       "id": "1",
-      "name": "始祖",
+      "name": "始祖4",
       "gender": "male",
       "birthYear": 1900,
       "deathYear": null,
       "generation": 1,
       "fatherId": "9",
-      "motherId": "",
+      "motherId": "2",
       "spouseIds": [
         "5"
       ],
@@ -46,8 +46,8 @@
     },
     {
       "id": "5",
-      "name": "liming",
-      "gender": "female",
+      "name": "liming2",
+      "gender": "male",
       "birthYear": null,
       "deathYear": null,
       "generation": 1,
@@ -58,8 +58,8 @@
         "6"
       ],
       "notes": "",
-      "x": 449,
-      "y": 367
+      "x": 448,
+      "y": 306
     },
     {
       "id": "6",
@@ -102,12 +102,12 @@
       "motherId": "5",
       "spouseIds": [],
       "notes": "",
-      "x": 179,
-      "y": 496
+      "x": 341,
+      "y": 538
     },
     {
       "id": "9",
-      "name": "adsd",
+      "name": "大爷",
       "gender": "male",
       "birthYear": null,
       "deathYear": 1932,
@@ -118,8 +118,8 @@
         "11"
       ],
       "notes": "",
-      "x": 706,
-      "y": 231
+      "x": 707,
+      "y": 216
     },
     {
       "id": "11",
@@ -134,8 +134,8 @@
         "9"
       ],
       "notes": "",
-      "x": 841,
-      "y": 231
+      "x": 875,
+      "y": 215
     }
   ]
 }

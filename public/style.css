@@ -17,6 +17,7 @@ button.danger { background: #555; }
 
 form label { display: block; margin: 0.5rem 0; }
 form input, form select, form textarea { width: 100%; padding: 0.4rem; box-sizing: border-box; }
+.ts-wrapper input, .ts-control input { width: auto !important; padding: 0 !important; min-width: 0 !important; box-shadow: none !important; }
 .form-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
 fieldset.status-fieldset {
   margin: 0.5rem 0; padding: 0.4rem 0.8rem;

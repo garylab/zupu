@@ -1,0 +1,51 @@
+body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; margin: 0; background: #faf7f2; color: #333; }
+header { background: #8b1e1e; color: #fff; padding: 1rem 2rem; display: flex; align-items: center; gap: 2rem; }
+header h1 { margin: 0; font-weight: normal; letter-spacing: 0.3em; }
+nav { display: flex; gap: 0.5rem; }
+.tab-btn { background: transparent; border: 1px solid #fff; color: #fff; padding: 0.4rem 1rem; cursor: pointer; border-radius: 3px; }
+.tab-btn.active { background: #fff; color: #8b1e1e; }
+main { max-width: 1200px; margin: 1.5rem auto; padding: 0 1rem; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 1rem; }
+th, td { border: 1px solid #e0d8c8; padding: 0.5rem; text-align: center; }
+th { background: #f1e8d6; }
+
+button { padding: 0.4rem 0.9rem; cursor: pointer; background: #8b1e1e; color: #fff; border: none; border-radius: 3px; }
+button:hover { opacity: 0.85; }
+button:disabled { background: #bbb; cursor: not-allowed; }
+button.danger { background: #555; }
+
+form label { display: block; margin: 0.5rem 0; }
+form input, form select, form textarea { width: 100%; padding: 0.4rem; box-sizing: border-box; }
+.form-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
+fieldset.status-fieldset { margin: 0.5rem 0; padding: 0.4rem 0.8rem; border: 1px solid #d8cdb6; border-radius: 3px; }
+fieldset.status-fieldset legend { padding: 0 0.4rem; color: #666; font-size: 0.9rem; }
+label.inline { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1rem; }
+label.inline input { width: auto; }
+
+[hidden] { display: none !important; }
+#dialog-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  display: flex; align-items: center; justify-content: center; z-index: 200;
+}
+#form-section { background: #fff; padding: 1.5rem 2rem; border-radius: 4px; min-width: 380px; max-width: 90vw; }
+
+.actions button { margin: 0 0.2rem; padding: 0.2rem 0.5rem; font-size: 0.85rem; }
+.del-btn { background: #555; }
+
+.toolbar { display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem; flex-wrap: wrap; }
+.hint { font-size: 0.85rem; color: #888; margin-left: auto; }
+
+#diagram-section { position: relative; }
+#canvas { width: 100%; height: 640px; background: #fff; border: 1px solid #e0d8c8; }
+
+#node-menu {
+  position: absolute; z-index: 50;
+  background: #fff; border: 1px solid #c8b89a; border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+  padding: 0.4rem; display: flex; flex-direction: column; gap: 0.25rem; min-width: 140px;
+}
+#node-menu .menu-header {
+  font-weight: bold; padding: 0.25rem 0.5rem; border-bottom: 1px solid #eee; margin-bottom: 0.25rem;
+}
+#node-menu button { text-align: left; }

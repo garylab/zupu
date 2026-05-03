@@ -1,0 +1,141 @@
+{
+  "members": [
+    {
+      "id": "1",
+      "name": "始祖",
+      "gender": "male",
+      "birthYear": 1900,
+      "deathYear": null,
+      "generation": 1,
+      "fatherId": "9",
+      "motherId": "",
+      "spouseIds": [
+        "5"
+      ],
+      "notes": "示例数据 - 可删除",
+      "x": 707,
+      "y": 367
+    },
+    {
+      "id": "2",
+      "name": "海拉拉",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 2,
+      "fatherId": "1",
+      "motherId": null,
+      "spouseIds": [],
+      "notes": "",
+      "x": 696,
+      "y": 532
+    },
+    {
+      "id": "3",
+      "name": "sdasd",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 2,
+      "fatherId": "1",
+      "motherId": "5",
+      "spouseIds": [],
+      "notes": "",
+      "x": 494,
+      "y": 538
+    },
+    {
+      "id": "5",
+      "name": "liming",
+      "gender": "female",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 1,
+      "fatherId": "",
+      "motherId": "",
+      "spouseIds": [
+        "1",
+        "6"
+      ],
+      "notes": "",
+      "x": 449,
+      "y": 367
+    },
+    {
+      "id": "6",
+      "name": "asdada",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 1,
+      "fatherId": null,
+      "motherId": null,
+      "spouseIds": [
+        "5"
+      ],
+      "notes": "",
+      "x": 165,
+      "y": 372
+    },
+    {
+      "id": "7",
+      "name": "asd",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 2,
+      "fatherId": "1",
+      "motherId": null,
+      "spouseIds": [],
+      "notes": "",
+      "x": 827,
+      "y": 538
+    },
+    {
+      "id": "8",
+      "name": "asdad",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": null,
+      "generation": 2,
+      "fatherId": "6",
+      "motherId": "5",
+      "spouseIds": [],
+      "notes": "",
+      "x": 126,
+      "y": 498
+    },
+    {
+      "id": "9",
+      "name": "adsd",
+      "gender": "male",
+      "birthYear": null,
+      "deathYear": 1932,
+      "generation": 0,
+      "fatherId": "",
+      "motherId": "",
+      "spouseIds": [
+        "11"
+      ],
+      "notes": "",
+      "x": 709,
+      "y": 231
+    },
+    {
+      "id": "11",
+      "name": "asdda",
+      "gender": "female",
+      "birthYear": null,
+      "deathYear": 1988,
+      "generation": 0,
+      "fatherId": "",
+      "motherId": "",
+      "spouseIds": [
+        "9"
+      ],
+      "notes": "",
+      "x": 841,
+      "y": 231
+    }
+  ]
+}

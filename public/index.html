@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>族谱</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://unpkg.com/cytoscape@3.30.2/dist/cytoscape.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>族谱</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="diagram">图谱</button>
+      <button class="tab-btn" data-tab="list">列表</button>
+    </nav>
+  </header>
+  <main>
+    <!-- Diagram View -->
+    <section id="diagram-section">
+      <div class="toolbar">
+        <button id="fit-btn">居中</button>
+        <span class="hint">提示: 点击节点弹出操作菜单 | 拖动节点重新定位</span>
+      </div>
+      <div id="canvas"></div>
+      <!-- Popup menu (positioned dynamically) -->
+      <div id="node-menu" hidden>
+        <div class="menu-header"></div>
+        <button data-action="edit">编辑</button>
+        <button data-action="toggle-collapse">折叠子孙</button>
+        <button data-action="add-child">添加子女</button>
+        <button data-action="add-spouse">添加配偶</button>
+        <button data-action="add-father">添加父亲</button>
+        <button data-action="add-mother">添加母亲</button>
+        <button data-action="delete" class="danger">删除</button>
+      </div>
+    </section>
+
+    <!-- List View -->
+    <section id="list-section" hidden>
+      <h2>成员列表</h2>
+      <button id="add-btn">添加成员</button>
+      <table id="members-table">
+        <thead>
+          <tr>
+            <th>姓名</th><th>性别</th><th>生卒</th>
+            <th>父亲</th><th>母亲</th><th>备注</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Edit dialog -->
+    <div id="dialog-backdrop" hidden>
+      <section id="form-section">
+        <h2 id="form-title">添加成员</h2>
+        <form id="member-form">
+          <input type="hidden" name="id" />
+          <label>姓名 <input name="name" required /></label>
+          <label>性别
+            <select name="gender">
+              <option value="male">男</option>
+              <option value="female">女</option>
+              <option value="unknown">未知</option>
+            </select>
+          </label>
+          <label>出生年 <input name="birthYear" type="number" /></label>
+          <fieldset class="status-fieldset">
+            <legend>状态</legend>
+            <label class="inline"><input type="radio" name="status" value="alive" checked /> 在世</label>
+            <label class="inline"><input type="radio" name="status" value="deceased" /> 去世</label>
+          </fieldset>
+          <label id="death-year-label" hidden>去世年 <input name="deathYear" type="number" /></label>
+          <label>父亲
+            <select name="fatherId"><option value="">--</option></select>
+          </label>
+          <label>母亲
+            <select name="motherId"><option value="">--</option></select>
+          </label>
+          <label>备注 <textarea name="notes"></textarea></label>
+          <div class="form-actions">
+            <button type="submit">保存</button>
+            <button type="button" id="cancel-btn">取消</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

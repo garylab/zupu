@@ -1,0 +1,13 @@
+{
+  "name": "zupu",
+  "version": "0.1.0",
+  "description": "族谱 (Family Tree) website with local JSON storage",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1"
+  }
+}

@@ -18,10 +18,16 @@ button.danger { background: #555; }
 form label { display: block; margin: 0.5rem 0; }
 form input, form select, form textarea { width: 100%; padding: 0.4rem; box-sizing: border-box; }
 .form-actions { margin-top: 1rem; display: flex; gap: 0.5rem; }
-fieldset.status-fieldset { margin: 0.5rem 0; padding: 0.4rem 0.8rem; border: 1px solid #d8cdb6; border-radius: 3px; }
+fieldset.status-fieldset {
+  margin: 0.5rem 0; padding: 0.4rem 0.8rem;
+  border: 1px solid #d8cdb6; border-radius: 3px;
+  display: flex; flex-wrap: nowrap; align-items: center; gap: 0.75rem;
+}
 fieldset.status-fieldset legend { padding: 0 0.4rem; color: #666; font-size: 0.9rem; }
-label.inline { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1rem; }
+label.inline { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0; }
 label.inline input { width: auto; }
+input.inline-year { width: 6em; padding: 0.2rem 0.4rem; }
+#death-year-label { display: inline-flex; align-items: center; gap: 0.3rem; }
 
 [hidden] { display: none !important; }
 #dialog-backdrop {
